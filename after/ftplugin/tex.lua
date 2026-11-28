@@ -1,1 +1,3 @@
 vim.opt_local.cursorline = false
+vim.opt_local.wrap = true
+vim.opt_local.linebreak = true
