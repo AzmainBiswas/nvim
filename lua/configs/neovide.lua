@@ -9,5 +9,12 @@ vim.g.neovide_theme = 'auto'
 require('onedark').setup {
     style = 'dark',
     transparent = false,
+    code_style = {
+        comments = 'none',
+        keywords = 'none',
+        functions = 'none',
+        strings = 'none',
+        variables = 'none'
+    },
 }
 require('onedark').load()
