@@ -31,6 +31,7 @@ require("configs.lsp")
 require("configs.format_md_table")
 require("configs.license")
 require("configs.utils")
+require("configs.find")
 
 vim.cmd.packadd("nvim.undotree")
 vim.cmd.packadd("nvim.difftool")
