@@ -1,4 +1,4 @@
-vim.opt.scrolloff = 8
+vim.opt.scrolloff = 3
 vim.opt.smoothscroll = true
 vim.opt.confirm = true
 
