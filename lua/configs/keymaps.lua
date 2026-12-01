@@ -46,9 +46,9 @@ set("n", "<M-.>", "<c-w>5>")
 set("n", "<M-t>", "<C-W>+")
 set("n", "<M-s>", "<C-W>-")
 
-set("n", "-", function()
-    vim.cmd("Ex")
-end, { desc = "open file exploer" })
+-- set("n", "-", function()
+--     vim.cmd("Ex")
+-- end, { desc = "open file exploer" })
 
 set("n", "<leader>qo", "<ESC><CMD>copen<CR>", { desc = "open Quickfix" })
 set("n", "<leader>qq", "<ESC><CMD>cclose<CR>", { desc = "close Quickfix" })
