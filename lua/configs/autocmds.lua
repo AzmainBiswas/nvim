@@ -33,25 +33,52 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 --     end
 -- })
 
+-- vim.api.nvim_create_autocmd("Syntax", {
+--     group = augroup,
+--     pattern = "*",
+--     callback = function()
+--         vim.cmd("syntax clear Todo")
+--         -- Clear any old matches in the window so they don't stack up when re-sourcing
+--         pcall(vim.fn.clearmatches)
+--
+--         local todo_matches = {
+--             DiagnosticError = [[\v\c<(fix|bug|error|critical)(\([^)]*\))?:]],
+--             DiagnosticInfo  = [[\v\c<(todo|implement|task)(\([^)]*\))?:]],
+--             DiagnosticHint  = [[\v\c<(optimize|perf|warn|warning)(\([^)]*\))?:]],
+--             Identifier      = [[\v\c<(note|link|info|review)(\([^)]*\))?:]],
+--         }
+--
+--         for hl_group, pattern in pairs(todo_matches) do
+--             vim.fn.matchadd(hl_group, pattern)
+--         end
+--     end
+-- })
+
+-- claud code 
+local todo_groups = {
+    DiagnosticError = [[\v\c<(fix|bug|error|critical)(\([^)]*\))?:]],
+    DiagnosticInfo  = [[\v\c<(todo|implement|task)(\([^)]*\))?:]],
+    DiagnosticHint  = [[\v\c<(optimize|perf|warn|warning)(\([^)]*\))?:]],
+    Identifier      = [[\v\c<(note|link|info|review)(\([^)]*\))?:]],
+}
+
 vim.api.nvim_create_autocmd("Syntax", {
     group = augroup,
     pattern = "*",
     callback = function()
         vim.cmd("syntax clear Todo")
-        -- Clear any old matches in the window so they don't stack up when re-sourcing
-        pcall(vim.fn.clearmatches)
-
-        local todo_matches = {
-            DiagnosticError = [[\v\c<(fix|bug|error|critical)(\([^)]*\))?:]],
-            DiagnosticInfo  = [[\v\c<(todo|implement|task)(\([^)]*\))?:]],
-            DiagnosticHint  = [[\v\c<(optimize|perf|warn|warning)(\([^)]*\))?:]],
-            Identifier      = [[\v\c<(note|link|info|review)(\([^)]*\))?:]],
-        }
-
-        for hl_group, pattern in pairs(todo_matches) do
-            vim.fn.matchadd(hl_group, pattern)
+        local i = 0
+        for hl_group, pattern in pairs(todo_groups) do
+            i = i + 1
+            local name = "MyTodo" .. i
+            -- contained in comments only, so "error:" in code doesn't light up
+            vim.cmd(string.format(
+                "syntax match %s /%s/ contained containedin=.*Comment.*",
+                name, pattern
+            ))
+            vim.cmd(string.format("highlight default link %s %s", name, hl_group))
         end
-    end
+    end,
 })
 
 -- vim.api.nvim_create_autocmd('LspAttach', {
