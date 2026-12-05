@@ -32,7 +32,8 @@ vim.keymap.set({"i", "s"}, "<C-E>", function()
 	end
 end, {silent = true})
 
-local border = "none"
+-- local border = "none"
+local border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" }
 
 -- require('blink.cmp').setup({
 --     keymap = { preset = 'default' },
@@ -70,4 +71,8 @@ local border = "none"
 --         },
 --         completion = { menu = { auto_show = true } },
 --     },
+-- })
+--
+-- vim.lsp.config("*", {
+--   capabilities = require("blink.cmp").get_lsp_capabilities(),
 -- })
