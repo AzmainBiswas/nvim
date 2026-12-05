@@ -58,11 +58,51 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 })
 
--- Remap Tab to accept completion if the menu is open, otherwise act as normal Tab
-vim.keymap.set('i', '<Tab>', function()
-    if vim.fn.pumvisible() == 1 then
-        return vim.api.nvim_replace_termcodes('<C-y>', true, true, true)
-    else
-        return vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
-    end
-end, { expr = true, noremap = true })
+-- vim.keymap.set('i', '<Tab>', function()
+--     if vim.fn.pumvisible() == 1 then
+--         return vim.api.nvim_replace_termcodes('<C-y>', true, true, true)
+--     else
+--         return vim.api.nvim_replace_termcodes('<Tab>', true, true, true)
+--     end
+-- end, { expr = true, noremap = true })
+
+
+vim.keymap.set('i', '<c-space>', function()
+    vim.lsp.completion.get()
+end)
+
+local function term_code(keys)
+  return vim.api.nvim_replace_termcodes(keys, true, true, true)
+end
+
+vim.keymap.set({ 'i', 's' }, '<Tab>', function()
+  if vim.fn.pumvisible() == 1 then
+    return term_code('<C-y>')                                -- accept completion
+  elseif vim.snippet.active({ direction = 1 }) then
+    return term_code('<Cmd>lua vim.snippet.jump(1)<CR>')     -- next snippet field
+  else
+    return term_code('<Tab>')                                -- normal tab
+  end
+end, { expr = true, silent = true, replace_keycodes = false })
+
+vim.keymap.set({ 'i', 's' }, '<S-Tab>', function()
+  if vim.fn.pumvisible() == 1 then
+    return term_code('<C-p>')
+  elseif vim.snippet.active({ direction = -1 }) then
+    return term_code('<Cmd>lua vim.snippet.jump(-1)<CR>')
+  else
+    return term_code('<S-Tab>')
+  end
+end, { expr = true, silent = true, replace_keycodes = false })
+
+vim.keymap.set({ "i", "s" }, "<C-k>", function()
+  if vim.snippet.active({ direction = 1 }) then
+    return "<Cmd>lua vim.snippet.jump(1)<CR>"
+  end
+end, { expr = true, silent = true })
+
+vim.keymap.set({ "i", "s" }, "<C-j>", function()
+  if vim.snippet.active({ direction = -1 }) then
+    return "<Cmd>lua vim.snippet.jump(-1)<CR>"
+  end
+end, { expr = true, silent = true })

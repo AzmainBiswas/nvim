@@ -5,7 +5,8 @@ vim.pack.add({
     { src = "https://github.com/l3mon4d3/LuaSnip", version = vim.version.range("2.*") },
     "https://github.com/rafamadriz/friendly-snippets",
     "https://github.com/j-hui/fidget.nvim",
-    -- { src = "https://github.com/Saghen/blink.cmp", version = vim.version.range('1.*') }
+    -- 'https://github.com/saghen/blink.lib',
+    -- 'https://github.com/saghen/blink.cmp'
 })
 
 require("fidget").setup()
@@ -20,23 +21,30 @@ luasnip.config.setup({
     enable_autosnippets = true,
 })
 require('luasnip.loaders.from_vscode').lazy_load()
-local ls = require("luasnip")
+-- local ls = require("luasnip")
 
-vim.keymap.set({"i"}, "<C-K>", function() ls.expand() end, {silent = true})
-vim.keymap.set({"i", "s"}, "<C-L>", function() ls.jump( 1) end, {silent = true})
-vim.keymap.set({"i", "s"}, "<C-J>", function() ls.jump(-1) end, {silent = true})
+-- vim.keymap.set({ "i" }, "<C-K>", function() ls.expand() end, { silent = true })
+-- vim.keymap.set({ "i", "s" }, "<C-L>", function() ls.jump(1) end, { silent = true })
+-- vim.keymap.set({ "i", "s" }, "<C-J>", function() ls.jump(-1) end, { silent = true })
+--
+-- vim.keymap.set({ "i", "s" }, "<C-E>", function()
+--     if ls.choice_active() then
+--         ls.change_choice(1)
+--     end
+-- end, { silent = true })
 
-vim.keymap.set({"i", "s"}, "<C-E>", function()
-	if ls.choice_active() then
-		ls.change_choice(1)
-	end
-end, {silent = true})
-
+-- blink
 -- local border = "none"
-local border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" }
-
+-- local border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" }
+--
 -- require('blink.cmp').setup({
---     keymap = { preset = 'default' },
+--     keymap = {
+--         preset = 'default',
+--         ["<C-space>"] = { "show", "show_documentation", "hide_documentation" },
+--         ["<C-X><C-O>"] = { "show", "show_documentation", "hide_documentation" },
+--         ['<Tab>'] = { 'select_next', 'fallback' },
+--         ["<CR>"] = { "select_and_accept", "fallback" },
+--     },
 --     sources = {
 --         default = { 'lsp', 'path', 'snippets', 'buffer' },
 --     },
@@ -45,6 +53,7 @@ local border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" }
 --     },
 --     completion = {
 --         menu = {
+--             auto_show = false, -- disable auto show
 --             border = border,
 --             draw = { treesitter = { 'lsp' } }
 --         },
@@ -56,7 +65,7 @@ local border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" }
 --             },
 --         },
 --         ghost_text = {
---             enabled = false,
+--             enabled = true,
 --         }
 --     },
 --     signature = { enabled = true, window = { border = 'rounded' } },
@@ -65,14 +74,12 @@ local border = { "┌", "─", "┐", "│", "┘", "─", "└", "│" }
 --     },
 --     cmdline = {
 --         keymap = {
---             preset = 'inherit',
---             ['<Up>'] = { 'select_prev', 'fallback' },
---             ['<Down>'] = { 'select_next', 'fallback' },
+--             preset = 'cmdline',
 --         },
---         completion = { menu = { auto_show = true } },
+--         completion = { menu = { auto_show = false } },
 --     },
 -- })
 --
 -- vim.lsp.config("*", {
---   capabilities = require("blink.cmp").get_lsp_capabilities(),
+--     capabilities = require("blink.cmp").get_lsp_capabilities(),
 -- })
