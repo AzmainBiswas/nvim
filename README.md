@@ -28,3 +28,13 @@ this are some vim tricks I want to remember.
 match Search /\v<search_text>
 match none
 ```
+
+### Vim keys
+- `<C-W>` Deletes the word before the curser in inser mode.
+- `<C-u>` Delete everything before the cursor on the current line
+- `<C-h>` Delete one character before the cursor (same as Backspace).
+- `<C-t>` / `<C-d>` Indent (>>) or unindent (<<) the current line without leaving Insert mode.
+- `<C-r>{reg}` Insert a register directly while typing—e.g. `<C-r>"` (last yank/delete), `<C-r>+` (system clipboard)
+- `<C-a>` Re-insert the text you typed during your previous Insert session.
+- `<C-y>` / `<C-e>` Copy the single character directly above / below the cursor into
+the current line.

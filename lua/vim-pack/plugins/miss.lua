@@ -20,5 +20,6 @@ require("which-key").add({
 require("gitsigns").setup()
 -- require("mini.statusline").setup()
 
-require('nvim-highlight-colors').setup({})
 -- require('render-markdown').setup({}) -- only mandatory if you want to set custom options
+require('nvim-highlight-colors').setup({})
+require("nvim-highlight-colors").turnOff()
