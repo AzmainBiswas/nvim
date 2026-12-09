@@ -15,7 +15,8 @@ vim.lsp.config('lua_ls', {
     },
 })
 
-vim.lsp.enable('roslyn_ls')
+-- vim.lsp.enable({ 'roslyn_ls', 'omnisharp' })
+vim.lsp.enable({ 'omnisharp' })
 
 vim.diagnostic.config({
     update_in_insert = false,
