@@ -38,7 +38,13 @@ set("n", "<M-x>", "<C-w>x", { desc = "Swap current window with next" })
 
 set("n", "<M-e>", ":e %:h", { desc = "Open file in current window" })
 -- Open a file in a new vertical split (side-by-side)
-set("n", "<M-v>", ":vsplit %:h/", { desc = "Open file in vertical split" })
+set("n", "<M-v>", ":vsplit %:h", { desc = "Open file in vertical split" })
+
+--  See `:help wincmd` for a list of all window commands
+-- set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
+-- set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
+-- set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
+-- set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
 -- resize vim window
 set("n", "<M-,>", "<c-w>5<")
@@ -77,12 +83,6 @@ set("n", "<leader>cp", function()
     vim.fn.setreg("+", path)
     print("file: " .. path)
 end, { desc = "Copy full file path" })
-
---  See `:help wincmd` for a list of all window commands
-set("n", "<C-h>", "<C-w><C-h>", { desc = "Move focus to the left window" })
-set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right window" })
-set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
-set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
 -- very sad for this but ...
 set("n", "<C-Left>", "<C-w><C-h>")

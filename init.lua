@@ -5,14 +5,15 @@ vim.o.laststatus = 2
 require('vim._core.ui2').enable({
     enable = true,
     msg = {
-        target = 'cmd',
-        cmd = { height = 0.5 },
+        target = 'dialog',
+        dialog = {
+          height = 1,
+        },
         msg = {
-            height = 1,
-            timeout = 4000,
+          height = 0.5,
         },
         pager = {
-            height = 1,
+          height = 0.999,
         },
     }
 })
