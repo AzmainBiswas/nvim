@@ -4,6 +4,7 @@ local set = vim.keymap.set
 -- set({ "n", "i", "s" }, "<C-S>", "<ESC><CMD>wa<CR>", { desc = "save all files." })
 -- set({ "i", "n", "s" }, "<C-x><C-s>", "<ESC><CMD>wa<ESC>", { desc = "Save File" })
 
+set("n", "<ESC>", "<CMD>:nohlsearch<CR>")
 set("n", "<M-q>", "<CMD>:q<CR>")
 set("t", "<ESC><ESC>", "<C-\\><C-n>") -- escep from terminla mode
 set({"i", "c", "v"}, "<C-c>", "<ESC>") 

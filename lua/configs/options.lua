@@ -1,15 +1,18 @@
+vim.opt.laststatus = 0 -- remove status line, just for test
+vim.opt.shortmess:remove("F")
+
 vim.opt.scrolloff = 3
 vim.opt.smoothscroll = true
 vim.opt.confirm = true
 
 -- vim.opt.autochdir = true
-vim.opt.number = true
-vim.opt.relativenumber = true
+vim.opt.number = false
+vim.opt.relativenumber = false
 -- vim.opt.numberwidth = 4
-vim.opt.textwidth = 100
+-- vim.opt.textwidth = 80
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes:1" --left column
-vim.opt.colorcolumn = "80"
+-- vim.opt.colorcolumn = "80"
 vim.opt.cmdheight = 1
 
 vim.opt.autoread = true
@@ -116,7 +119,7 @@ vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 25
 
 -- vim.opt.guicursor = "a:block" -- "n-v-c:block-Cursor,i-ci-ve:ver25-Cursor,r-cr:hor20-Cursor,o:hor50"
--- vim.opt.guicursor = "n-v-c:block-Cursor,i-ci-ve:hor20,r-cr:hor20-Cursor,o:hor50"
+vim.opt.guicursor = "n-v-c:block-Cursor,i-ci-ve:hor20,r-cr:hor20-Cursor,o:hor50"
 
 vim.opt.fileformats = { "unix", "dos" }
 vim.opt.fileformat = "unix"
