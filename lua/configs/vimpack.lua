@@ -6,7 +6,7 @@ function PackGet()
 
     local packages = vim.iter(vim.pack.get()):map(function(x) return x.spec.name end):totable()
 
-    vim.cmd("split")
+    vim.cmd("vsplit")
     vim.api.nvim_win_set_buf(0, buf) -- attach buffer to window
     vim.api.nvim_buf_set_lines(buf, 0, -1, false, packages)
     vim.api.nvim_set_current_buf(buf)

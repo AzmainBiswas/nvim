@@ -5,7 +5,7 @@ vim.o.laststatus = 2
 require('vim._core.ui2').enable({
     enable = true,
     msg = {
-        target = 'dialog',
+        target = 'cmd',
         dialog = {
           height = 1,
         },
@@ -20,6 +20,7 @@ require('vim._core.ui2').enable({
 -- require("lazy.lazy")
 require("vim-pack")
 
+require("configs.statusline")
 require("configs.options")
 require("configs.keymaps")
 require("configs.autocmds")
