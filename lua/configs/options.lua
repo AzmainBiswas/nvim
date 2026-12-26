@@ -1,4 +1,3 @@
-vim.opt.laststatus = 2 -- remove status line, just for test
 vim.opt.cmdheight = 1
 vim.opt.shortmess:remove("F")
 
@@ -14,6 +13,9 @@ vim.opt.relativenumber = false
 vim.opt.cursorline = true
 vim.opt.signcolumn = "yes:1" --left column
 -- vim.opt.colorcolumn = "80"
+
+vim.opt.splitbelow = true
+vim.opt.splitright = true
 
 vim.opt.autoread = true
 vim.opt.tabstop = 4

@@ -3,17 +3,17 @@ vim.g.maplocalleader = " "
 vim.o.laststatus = 2
 
 require('vim._core.ui2').enable({
-    enable = true,
+    enable = false,
     msg = {
-        target = 'cmd',
+        target = 'pager',
         dialog = {
           height = 1,
         },
         msg = {
-          height = 0.5,
+          height = 1,
         },
         pager = {
-          height = 0.999,
+          height = 1,
         },
     }
 })
