@@ -31,12 +31,12 @@ local function get_active_lsps()
     for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
         table.insert(names, client.name)
     end
-    return #names > 0 and ('⚙️ ' .. escape(table.concat(names, ', '))) or ''
+    return #names > 0 and ('⚙️' .. escape(table.concat(names, ', '))) or ''
 end
 
 local function get_branch()
     local name = vim.b.git_branch
-    return name and name ~= '' and ('  ' .. escape(name) .. ' ') or ''
+    return name and name ~= '' and ('⎇ ' .. escape(name) .. ' ') or ''
 end
 
 local function get_diagnostics()
