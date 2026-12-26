@@ -6,6 +6,7 @@ vim.pack.add({
     "https://github.com/folke/which-key.nvim",
     "https://github.com/lewis6991/gitsigns.nvim",
     "https://github.com/brenoprata10/nvim-highlight-colors",
+    { src = 'https://github.com/nvim-mini/mini.pairs', version = 'stable' },
     -- 'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 })
 
@@ -18,7 +19,7 @@ require("which-key").add({
 })
 
 require("gitsigns").setup()
--- require("mini.statusline").setup()
+require('mini.pairs').setup()
 
 -- require('render-markdown').setup({}) -- only mandatory if you want to set custom options
 require('nvim-highlight-colors').setup({})
