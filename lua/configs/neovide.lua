@@ -18,3 +18,18 @@ require('onedark').setup {
     },
 }
 require('onedark').load()
+
+local function zoom(factor)
+    vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * factor
+end
+
+local modes = { "n", "i", "v", "t" }
+
+-- Keyboard
+vim.keymap.set(modes, "<C-=>", function() zoom(1.1) end)
+vim.keymap.set(modes, "<C-->", function() zoom(1 / 1.1) end)
+vim.keymap.set(modes, "<C-0>", function() vim.g.neovide_scale_factor = 1.0 end)
+
+-- Mouse
+vim.keymap.set(modes, "<C-ScrollWheelUp>", function() zoom(1.1) end)
+vim.keymap.set(modes, "<C-ScrollWheelDown>", function() zoom(1 / 1.1) end)
