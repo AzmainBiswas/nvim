@@ -1,14 +1,14 @@
 -- Besic auto comend
-local augroup = vim.api.nvim_create_augroup("UserConfig", {})
+local augroup = vim.api.nvim_create_augroup("UserConfig", { clear = true })
 
 -- Highlight yanked text
-vim.api.nvim_create_autocmd("TextYankPost", {
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
     desc = 'Highlight when yanking text',
     group = augroup,
     callback = function()
-        vim.highlight.on_yank({
+        vim.hl.hl_op({
             higroup = 'IncSearch',
-            timeout = 80,
+            timeout = 100,
         })
     end
 })
